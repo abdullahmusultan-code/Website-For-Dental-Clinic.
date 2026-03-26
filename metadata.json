@@ -1,0 +1,7 @@
+{
+  "name": "Mike M. Kalogiannis, DMD - Farmingdale Dentist",
+  "description": "Trusted Family & Cosmetic Dentist in Farmingdale, NY. Providing gentle, high-quality dental care for over 20 years.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

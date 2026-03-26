@@ -1,0 +1,27 @@
+{
+  "entities": {
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Represents a scheduled dental appointment.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique ID for the appointment." },
+        "patientName": { "type": "string", "description": "Full name of the patient." },
+        "patientEmail": { "type": "string", "format": "email", "description": "Email address of the patient." },
+        "patientPhone": { "type": "string", "description": "Phone number of the patient." },
+        "service": { "type": "string", "description": "The service requested (e.g., General Checkup)." },
+        "date": { "type": "string", "format": "date", "description": "The date of the appointment (YYYY-MM-DD)." },
+        "time": { "type": "string", "description": "The time of the appointment (e.g., 09:00)." },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled"], "description": "Current status of the appointment." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the appointment was created." }
+      },
+      "required": ["patientName", "patientEmail", "patientPhone", "service", "date", "time", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/appointments/{appointmentId}": {
+      "schema": "Appointment",
+      "description": "Collection of all dental appointments."
+    }
+  }
+}

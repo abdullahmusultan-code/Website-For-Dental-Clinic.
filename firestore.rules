@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.email == "abdullahmusultan@gmail.com" && request.auth.token.email_verified == true);
+    }
+
+    match /appointments/{appointmentId} {
+      allow create: if request.resource.data.patientName is string && 
+                       request.resource.data.date is string &&
+                       request.resource.data.time is string &&
+                       request.resource.data.status == 'pending';
+      allow list: if true;
+      allow get, update, delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow read: if isAuthenticated() && request.auth.uid == userId;
+      allow write: if isAdmin();
+    }
+  }
+}
